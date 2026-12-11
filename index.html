@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>sc61box</title>
+    <meta name="description" content="SHARPのポケコンPC-1245・PC-1250・PC-1251・PC-1255・PC-1260・PC-1261・PC-1262・PC-1350のエミュレータ(ブラウザ版)" />
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="icon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#3a3b3f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="sc61box" />
+    <style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--desk-top:#3a3b3f;--desk-bottom:#2a2b2f;--ink:#e4e4dd;--dim:#a1a3a9;--key:#dddfdb;--key-shade:#b4b7b4;--key-edge:#7c7f83;--key-ink:#26272a;--lcd:#c6ceb4;--lcd-ink:#263022;--lcd-dim:#4f5a47;--lcd-rule:#9ea58f;--shift:#e8912a}html{background:linear-gradient(var(--desk-top), var(--desk-bottom)) fixed;color:var(--ink)}body{min-height:100vh;margin:0;font:15px/1.6 Hiragino Sans,Hiragino Kaku Gothic ProN,Noto Sans JP,Yu Gothic UI,Yu Gothic,sans-serif}html[lang=ja] .en,html[lang=en] .ja{display:none}header{flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 16px;display:flex}header .name{margin-right:auto;line-height:0}header .name img{height:32px}button.key,select.key{appearance:none;font:inherit;color:var(--key-ink);background:linear-gradient(var(--key), var(--key-shade));border:1px solid var(--key-edge);cursor:pointer;border-radius:5px;padding:3px 12px;font-size:14px;box-shadow:0 2px #1d1e21}button.key:active{transform:translateY(1px);box-shadow:0 1px #1d1e21}select.key{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0h10L5 6z' fill='%2326272a'/%3E%3C/svg%3E") no-repeat right 10px center, linear-gradient(var(--key), var(--key-shade));padding-right:28px}:focus-visible{outline:2px solid var(--shift);outline-offset:2px}dialog h1:focus{outline:none}dialog{box-sizing:border-box;background:var(--lcd);max-width:min(36em,100vw - 32px);max-height:calc(100vh - 48px);color:var(--lcd-ink);box-shadow:inset 0 0 0 1px var(--lcd-rule), 0 18px 50px #00000080;border:0;border-radius:10px;padding:22px 26px 18px}dialog::backdrop{background:#1415188c}dialog .logo{height:56px;margin:0 0 4px -6px}dialog h1{margin:0 0 6px;font-size:20px}dialog h2{margin:20px 0 4px;font-size:16px}dialog p,dialog ul{margin:6px 0}dialog ul{padding-left:1.2em}dialog li+li{margin-top:3px}dialog a{color:inherit}dialog .fine{color:var(--lcd-dim);margin-top:18px;font-size:13px}dialog form{justify-content:flex-end;margin-top:14px;display:flex}kbd{font:inherit;background:linear-gradient(var(--key), var(--key-shade));border:1px solid var(--key-edge);color:var(--key-ink);white-space:nowrap;border-radius:4px;padding:0 6px;font-size:13px}table.keys{border-collapse:collapse;margin:6px 0}table.keys td{vertical-align:top;padding:2px 14px 2px 0}.turn{color:var(--dim);text-align:center;margin:0 16px 16px;font-size:13px;display:none}@media (max-width:560px){header{padding:8px 10px}button.key,select.key{padding:3px 10px;font-size:13px}dialog{padding:18px 18px 14px}}@media (max-width:560px) and (orientation:portrait){.turn{display:block}}#zone{height:24px;display:none;position:fixed;top:0;left:0;right:0}#edge{z-index:4;gap:6px;display:none;position:fixed;top:8px;right:8px}#edge .key{padding:1px 9px;font-size:12px}body.bare header,body.bare .turn,body.bare #barrow,body.bare #padpanel,body.bare #paper,body.bare #bench{display:none!important}body.bare #col,body.bare #stage{max-width:none}body.bare #stage{height:100vh;display:flex}body.bare #screen{width:min(100vw, calc(100vh * var(--aspect,1.6)));height:auto;margin:auto}body.bare #zone{display:block}body.bare #edge.shown{display:flex}html.full #full{display:none}@media (prefers-reduced-motion:reduce){button.key:active{transform:none}}#main{justify-content:center;align-items:flex-start;display:flex}#col{flex:auto;min-width:0;max-width:1481px}#bench{cursor:default;-webkit-user-select:none;user-select:none;flex:0 0 470px;width:470px;position:sticky;top:0}#bench[hidden]{display:none}#stage{max-width:1481px;margin:0 auto;position:relative}#screen{touch-action:none;width:100%;display:block}#paper{width:100%;max-width:1481px;margin:0 auto;display:block}#paper[hidden]{display:none}#message,#paused{white-space:nowrap;pointer-events:none;background:#141518d9;border-radius:6px;padding:4px 12px;font-size:15px;position:absolute;left:50%;transform:translate(-50%)}#message{white-space:pre-line;text-align:center;max-width:90%;top:12px}#paused{color:#ffd479;bottom:12px}#help{white-space:pre;pointer-events:none;background:#141518e6;border-radius:8px;margin:0;padding:12px 16px;font:14px/1.7 system-ui,sans-serif;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}#barrow{background:#202124;align-items:center;gap:12px;max-width:1481px;margin:0 auto;padding:6px 8px;display:flex}.icon.rec,.icon.recpause{color:#e5484d}.icon.recpause{opacity:.5}#bar{flex-wrap:wrap;gap:6px;display:flex}#bar button{color:#e8e8e8;cursor:pointer;background:#3a3c41;border:0;border-radius:4px;padding:3px 10px;font:15px system-ui,sans-serif}#bar button:hover{background:#4a4d53}#bar .icon{margin-right:6px;font-size:12px}#bar-info{color:#9a9ca1;margin-left:auto;font-size:13px}#popup{z-index:10;-webkit-user-select:none;user-select:none;background:#1d1e21;border:1px solid #55575c;border-radius:4px;min-width:240px;padding:4px 0;font-size:15px;position:absolute;box-shadow:0 4px 16px #00000080}#popup .item{cursor:default;grid-template-columns:22px 1fr auto;column-gap:4px;padding:3px 12px 3px 6px;display:grid}#popup .item.selected{background:#435a8c}#popup .item.disabled{color:#77797e}#popup .mark{text-align:center;font-size:13px}#popup .key{color:#b4b6bb;padding-left:24px}#popup .note{color:#9a9ca1;grid-column:2/4;font-size:12px}#programs{z-index:5;background:#1d1e21;border-radius:6px;flex-direction:column;gap:4px;width:min(900px,100% - 40px);padding:8px 10px;font-size:15px;display:flex;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 6px 24px #0000008c}#programs[hidden]{display:none}#programs button{color:#e8e8e8;cursor:pointer;background:#3a3c41;border:0;border-radius:4px;padding:2px 10px;font:15px system-ui,sans-serif}#programs button:hover{background:#4a4d53}.pm-head,.pm-foot{align-items:center;gap:6px;display:flex}.pm-title{margin:0 8px 0 4px}.pm-search{color:#fff;background:#2c2f36;border:0;border-radius:4px;width:320px;padding:3px 8px;font:15px system-ui,sans-serif}.pm-gap{flex:1}.pm-list{-webkit-user-select:none;user-select:none;height:312px;overflow-y:auto}.pm-row{cursor:default;justify-content:space-between;gap:16px;padding:2px 8px;line-height:22px;display:flex}.pm-row.selected{background:#435a8c}.pm-info,.pm-hint,.pm-meta,.pm-folder,.pm-empty{color:#9a9ca1}.pm-hint{min-height:1.2em;padding:0 8px;font-size:13px}.pm-meta,.pm-note{white-space:nowrap;text-overflow:ellipsis;min-height:1.4em;padding:0 4px;overflow:hidden}.pm-meta{border-top:1px solid #46484d;padding-top:4px}.pm-note.error{color:#ecaa96}.pm-empty{padding:8px}#padpanel{background:#181a1e;border-top:1px solid #3c3e44;max-width:1481px;margin:0 auto;padding:12px;font-size:15px}#padpanel[hidden],#badges[hidden]{display:none}.pp-head{justify-content:space-between;margin-bottom:4px;display:flex}.pp-who,.pp-notes,.pp-state{color:#9a9ca1;font-size:13px}.pp-notes{white-space:pre-line;min-height:3.2em}.pp-grid{grid-template-columns:repeat(8,auto);justify-content:space-between;gap:4px 6px;margin:6px 0;display:grid}.pp-chip,.pp-buttons button{color:#fff;cursor:pointer;background:#2c2f36;border:0;border-radius:5px;font:15px system-ui,sans-serif}.pp-chip{align-items:center;gap:8px;padding:2px 8px;display:flex}.pp-chip.selected{background:#465c8c;outline:1px solid #fff}.pp-chip.pressed{background:#60966e}.pp-key.none{color:#787c84}.pp-buttons{flex-wrap:wrap;gap:6px;margin:6px 0;display:flex}.pp-buttons button{background:#3a3d44;padding:3px 9px}.pp-buttons button:disabled{color:#9a9ca1;cursor:default;background:#282a30}.badge{color:#ffd678;white-space:nowrap;background:#1a1c22;border-radius:4px;padding:0 4px;font-size:12px;line-height:1.5}.badge.on{color:#fff;background:#60966e}#badges{pointer-events:none;position:absolute;inset:0}#badges .badge{position:absolute;transform:translate(-100%,-100%)}#popup .sep{border-top:1px solid #45474c;margin:4px 0}</style>
+    <script type="module" crossorigin src="./assets/index-CiWb1_fa.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="name"><img src="logo-light.png" alt="sc61box" /></div>
+      <select id="model" class="key" aria-label="機種"></select>
+      <select id="card" class="key" aria-label="RAMカード" hidden>
+        <option value="0"></option>
+        <option value="8"></option>
+        <option value="16"></option>
+      </select>
+      <button id="bare" class="key" type="button"><span class="ja">全画面</span><span class="en">Full screen</span></button>
+      <button id="load" class="key" type="button"><span class="ja">ファイルを読み込む</span><span class="en">Load file</span></button>
+      <button id="guide-open" class="key" type="button"><span class="ja">使い方</span><span class="en">How to use</span></button>
+    </header>
+    <div id="main">
+      <div id="col">
+        <div id="stage">
+          <canvas id="screen"></canvas>
+          <div id="message" hidden></div>
+          <pre id="help" hidden></pre>
+          <div id="paused" hidden></div>
+          <div id="programs" hidden></div>
+          <div id="badges" hidden></div>
+        </div>
+        <canvas id="paper" hidden></canvas>
+        <div id="padpanel" hidden></div>
+        <input id="pick" type="file" accept=".bas,.hex,.bin,.txt,.wav,.rom" multiple hidden />
+        <div id="barrow">
+          <div id="bar"></div>
+          <span id="bar-info"></span>
+        </div>
+      </div>
+      <canvas id="bench" hidden></canvas>
+    </div>
+    <p class="turn"><span class="ja">横向きにすると大きく表示されます</span><span class="en">Turn the phone sideways for a larger view</span></p>
+    <div id="zone"></div>
+    <div id="edge">
+      <button id="menu" class="key" type="button"><span class="ja">メニュー</span><span class="en">Menu</span></button>
+      <button id="full" class="key" type="button" hidden><span class="ja">全画面</span><span class="en">Full screen</span></button>
+      <button id="back" class="key" type="button"><span class="ja">戻る</span><span class="en">Back</span></button>
+    </div>
+    <dialog id="guide">
+      <div class="ja">
+        <img class="logo" src="logo.png" alt="sc61box">
+        <h1 tabindex="-1">使い方</h1>
+        <p>SHARPのポケコンのエミュレータです。ブラウザの中だけで動きます。ROMがなくても、ROMなしで動くように作り直したBASICで動きます(未対応の命令もあります)。</p>
+        <h2>キー</h2>
+        <p>本体のキーをクリックかタップで押します。キーボードでは英数字と記号をそのまま打てます。ポケコンにしかないキーは次のキーで押します。</p>
+        <table class="keys">
+          <tr><td><kbd>Tab</kbd></td><td>SHIFT</td></tr>
+          <tr><td><kbd>Option</kbd>(Windowsは<kbd>Alt</kbd>)</td><td>DEF</td></tr>
+          <tr><td><kbd>F1</kbd>〜<kbd>F4</kbd></td><td>モードの切り替え</td></tr>
+          <tr><td><kbd>⌘</kbd><kbd>/</kbd>(Windowsは<kbd>Ctrl</kbd><kbd>/</kbd>)</td><td>キーの対応の一覧</td></tr>
+        </table>
+        <p>ゲームパッドは、つないでからボタンを1つ押すと使えます。最初の割り当ては、十字キーが8・2・4・6、AがSPC、Bが0、StartがENTER、SelectがBRKです。割り当ては「表示・入力」の「ゲームパッドの割り当て…」で変えられます。</p>
+        <h2>プログラム</h2>
+        <ul>
+          <li>同梱のプログラムは、本体の下の「プログラム」から実行します。</li>
+          <li>手元の.bas・.hexは、「ファイルを読み込む」で選ぶか、このページに落とします。</li>
+          <li>ほかのサイトのファイルは、このページのアドレスに<code>?load=</code>とファイルのURLを付けて開きます(<code>&amp;run</code>も付けると実行まで)。ほかのサイトからの読み込みを許しているサイト(GitHubなど)のファイルだけ読み込めます。</li>
+        </ul>
+        <h2>ROM</h2>
+      <p>実機から読み出した内部ROM(cpu-1251.romなど)とBASIC ROM(bas-1251.romなど)のファイルを、「ファイルを読み込む」で選ぶか、このページに落とすと、ROMを使って動きます。ROMはこのブラウザの中だけに覚えておき(どこにも送りません)、次からは読み込まなくても使えます。ROMを使わずに動かすときや、覚えたROMを消すときは、「本体」のメニューから選びます。</p>
+      <h2>保存とオフライン</h2>
+        <p>RAMは機種ごとにこのブラウザに保存されます。一度開けば、ネットにつながっていなくても使えます。ブラウザの「ホーム画面に追加」や「インストール」で、アプリと同じように使えます。iPhone・iPadでは、ホーム画面に追加しないと、7日間開かなかったときに保存が消えることがあります。</p>
+        <p class="fine">MITライセンス。</p>
+      </div>
+      <div class="en">
+        <img class="logo" src="logo.png" alt="sc61box">
+        <h1 tabindex="-1">How to use</h1>
+        <p>An emulator of SHARP pocket computers. It runs entirely in your browser. Without a ROM, it runs a ROM-less reimplementation of BASIC (some commands are not made yet).</p>
+        <h2>Keys</h2>
+        <p>Click or tap the keys on the calculator. On a keyboard, letters, digits and symbols type as they are. Keys that only the pocket computer has are on these keys.</p>
+        <table class="keys">
+          <tr><td><kbd>Tab</kbd></td><td>SHIFT</td></tr>
+          <tr><td><kbd>Option</kbd> (<kbd>Alt</kbd> on Windows)</td><td>DEF</td></tr>
+          <tr><td><kbd>F1</kbd>–<kbd>F4</kbd></td><td>Mode switch</td></tr>
+          <tr><td><kbd>⌘</kbd><kbd>/</kbd> (<kbd>Ctrl</kbd><kbd>/</kbd> on Windows)</td><td>List of all keys</td></tr>
+        </table>
+        <p>A gamepad works once it is connected and one of its buttons is pressed. The initial mapping is the D-pad to 8, 2, 4, 6, A to SPC, B to 0, Start to ENTER and Select to BRK. Change it with Gamepad mapping… in View &amp; Input.</p>
+        <h2>Programs</h2>
+        <ul>
+          <li>Run the bundled programs from Programs below the calculator.</li>
+          <li>Load your own .bas and .hex files with Load file, or drop them on this page.</li>
+          <li>Open a file on another site with this page's address followed by <code>?load=</code> and the file's URL (add <code>&amp;run</code> to run it too). Only sites that allow loading from other sites (such as GitHub) work.</li>
+        </ul>
+        <h2>ROM</h2>
+      <p>Choose the internal ROM (such as cpu-1251.rom) and the BASIC ROM (such as bas-1251.rom) read from a real machine with Load file, or drop them on this page, to run with the ROM. The ROM is kept only in this browser (it is not sent anywhere), so you need not load it again next time. To run without the ROM or to remove it, use the Machine menu.</p>
+      <h2>Saving and offline use</h2>
+        <p>The RAM of each model is saved in this browser. Once opened, the page works without a network connection. Add to Home Screen or Install in the browser menu lets you use it like an app. On iPhone and iPad, saved data may be cleared after 7 days without a visit unless the page is on the Home Screen.</p>
+        <p class="fine">MIT License.</p>
+      </div>
+      <form method="dialog"><button class="key" value="close">
+        <span class="ja">閉じる</span><span class="en">Close</span></button></form>
+    </dialog>
+    <div id="popup" hidden></div>
+  </body>
+</html>
