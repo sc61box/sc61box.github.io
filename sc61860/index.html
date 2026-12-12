@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>『詳解 SC61860』 サポート｜sc61box</title>
+  <meta name="description" content="『詳解 SC61860』のサンプルプログラムとカセット用音声。PC-1251とPC-1245での使い方を案内します。">
+  <link rel="canonical" href="https://sc61box.github.io/sc61860/">
+  <link rel="icon" href="../favicon.ico">
+  <style>
+    :root { color-scheme: light; color: #1e3a4c; background: #faf8f2; }
+    body { margin: 0; font: 1rem/1.8 "Hiragino Sans", "Yu Gothic", sans-serif; }
+    main { max-width: 44rem; margin: auto; padding: 1.75rem 1.25rem 4rem; }
+    a { color: #245778; text-underline-offset: .23em; }
+    a:focus-visible { outline: 2px solid #9c4a3e; outline-offset: 3px; }
+    h1, h2 { line-height: 1.4; }
+    h1 { margin: 1.6rem 0 .4rem; font: bold clamp(1.85rem, 7vw, 3rem)/1.3 "Hiragino Mincho ProN", "Yu Mincho", serif; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 .6rem; padding-top: .85rem; border-top: 1px solid #a0aab0; }
+    p, ul, ol { margin: .5rem 0 .85rem; }
+    ul, ol { padding-inline-start: 1.5em; }
+    li + li { margin-top: .45rem; }
+    code { overflow-wrap: anywhere; }
+    .download { display: inline-block; background: #1e3a4c; color: #fff; padding: .55rem 1rem; border-radius: .2rem; }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="サイト"><a href="../">sc61box Web版</a></nav>
+  <h1>詳解 SC61860</h1>
+  <p>読者サポート</p>
+  <p>本書に掲載したマシン語の作例を、エミュレータや実機で試すためのファイルです。</p>
+
+  <h2>サンプルを入手する</h2>
+  <p><a class="download" href="sc61860-programs.zip" download>サンプルプログラム一式（ZIP）</a></p>
+  <p>ZIPを展開し、使う機種のフォルダを開いてください。マシン語のダンプは <code>.hex</code>、呼び出し用のBASICは <code>.bas</code> です。書き換えやアセンブルにはソースを使います。</p>
+  <ul>
+    <li><code>programs/pc1251/</code>　本文で使うPC-1251用の作例</li>
+    <li><code>programs/pc1245/</code>　PC-1245に合わせて組み直した作例とダンプリスト</li>
+    <li><code>programs/src/</code>　アセンブラのソース（<code>.asm</code>）</li>
+  </ul>
+
+  <h2>sc61boxで試す</h2>
+  <p>sc61boxは、シャープのポケコンを再現するエミュレータです。まず第4章の縦線を、実機やROMを使わずに描いてみましょう。</p>
+  <h3>Web版で縦線を描く</h3>
+  <ol>
+    <li><a href="../?model=1251&amp;no-basic">PC-1251のマシン語の作業欄を開きます</a>。すでにROMを登録している場合は、「本体」のメニューで「ROMを使わずに動かす」を選びます。</li>
+    <li>「ファイルを読み込む」で、ZIPを展開したフォルダから <code>programs/pc1251/vline.hex</code> を選びます。パソコンではファイルをブラウザにドラッグしても読み込めます。</li>
+    <li>作業欄の開始番地が <code>C000</code> であることを確認し、「実行」を押します。</li>
+  </ol>
+  <h3>インストール版を使う</h3>
+  <p><a href="https://github.com/woriguchi/sc61box#インストールと起動">sc61boxの入手先</a>と本書の第3章を参照してください。フォルダ内のファイルを <code>~/.sc61box/programs/pc1251/</code> にコピーすると、インストール版のプログラム一覧から選べます。<code>~</code> はホームフォルダです。</p>
+  <p>PC-1251用の作例は、実機から読み出したROMファイルを用意せずに、sc61boxの作業欄で試せます。文字を描く一部の作例は、sc61boxが用意するフォントを使います。実機のROMの中身を調べる実験では、対象機種のROMを使います。</p>
+
+  <h2>実機へカセットの音で読み込ませる</h2>
+  <p>使う機種の音声ファイルを展開し、第3章「サンプルをカセットの音から読み込む」の手順で転送します。PC-1245への変更点と配置先は、第3章「PC-1245でサンプルを実行する」を参照してください。</p>
+  <ul>
+    <li><a href="sc61860-wav-pc1251.zip" download>PC-1251用カセット音声（ZIP）</a></li>
+    <li><a href="sc61860-wav-pc1245.zip" download>PC-1245用カセット音声（ZIP）</a></li>
+  </ul>
+</main>
+</body>
+</html>
