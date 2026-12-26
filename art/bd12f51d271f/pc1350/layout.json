@@ -1,0 +1,17 @@
+{
+ "size": [1920, 760],
+ "cells": 150,
+ "lines": 4,
+ "line_rows": 8,
+ "line_pitch": 48,
+ "cell_width": 1,
+ "mat": [256, 138],
+ "dot": [5, 5],
+ "pitch": [6, 6],
+ "cell_pitch": 6,
+ "ann": [143, 18],
+ "switch_xy": [1799, 89],
+ "switch_area": [1791, 85, 1871, 167],
+ "switch_stops": [["ON", 110], ["OFF", 142]],
+ "corner": 17
+}
