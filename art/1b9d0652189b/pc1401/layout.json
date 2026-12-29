@@ -1,0 +1,13 @@
+{
+ "size": [1794, 760],
+ "cells": 16,
+ "mat": [335, 174],
+ "dot": [5, 7],
+ "pitch": [6, 8],
+ "cell_pitch": 36.1,
+ "ann": [142, 18],
+ "switch_xy": [58, 158],
+ "switch_area": [50, 154, 134, 235],
+ "switch_stops": [["ON", 180], ["OFF", 208]],
+ "corner": 17
+}

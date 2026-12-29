@@ -1,0 +1,12 @@
+{
+ "cells": 24,
+ "mat": [152, 156],
+ "dot": [5, 6],
+ "pitch": [7, 8],
+ "cell_pitch": 42.6,
+ "ann": [121, 18],
+ "switch_xy": [1315, 76],
+ "switch_area": [1262, 61, 1382, 198],
+ "switch_stops": [["RSV", 98], ["PRO", 124], ["RUN", 150], ["OFF", 180]],
+ "corner": 17
+}
